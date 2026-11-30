@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+// El logo dorado está pensado para fondo oscuro (header y footer).
+interface Props { size?: 'lg' | 'md' }
+const { size = 'lg' } = Astro.props;
+---
+<span class="flex items-center gap-4">
+  {site.logo ? (
+    <img src={site.logo} alt="" class:list={["w-auto shrink-0", size === 'lg' ? "h-14 sm:h-20" : "h-14"]} />
+  ) : (
+    <span class="grid size-12 place-items-center rounded-lg bg-white text-sm font-extrabold text-navy">JSM</span>
+  )}
+  <span class="leading-tight">
+    <span class:list={["block font-bold tracking-tight text-white", size === 'lg' ? "text-lg sm:text-2xl" : "text-lg"]}>{site.nombre}</span>
+    <span class:list={["mt-0.5 block text-white/70", size === 'lg' ? "text-xs sm:text-[15px]" : "text-xs"]}>{site.lema}</span>
+  </span>
+</span>

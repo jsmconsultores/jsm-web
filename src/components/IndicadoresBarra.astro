@@ -1,0 +1,19 @@
+---
+// Barra delgada de indicadores bajo el menú (estilo ticker financiero)
+const items = [
+  ['uf', 'UF'], ['dolar', 'Dólar'], ['euro', 'Euro'], ['utm', 'UTM'], ['ipc', 'IPC'], ['tpm', 'TPM'], ['libra_cobre', 'Cobre'],
+];
+---
+<div class="border-b border-line bg-white">
+  <div class="container-x flex h-11 items-center gap-6 overflow-x-auto whitespace-nowrap text-[13px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <span class="shrink-0 text-[11px] font-semibold uppercase tracking-[.18em] text-gold">Indicadores <span class="font-normal normal-case tracking-normal text-muted" data-ind-fecha></span></span>
+    <span class="h-4 w-px shrink-0 bg-line"></span>
+    {items.map(([k, l]) => (
+      <span class="flex shrink-0 items-baseline gap-2">
+        <span class="text-muted">{l}</span>
+        <span class="font-semibold tabular-nums text-ink" data-ind={k}>…</span>
+      </span>
+    ))}
+  </div>
+</div>
+<script>import '../scripts/indicadores';</script>

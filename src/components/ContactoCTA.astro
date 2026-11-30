@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+const c = site.contacto;
+const datos = [
+  ['Correo', c.email, `mailto:${c.email}`],
+  ['Teléfono', c.telefono, `tel:${c.telefonoHref}`],
+  ['Oficina', c.direccion, `https://maps.google.com/?q=${encodeURIComponent(c.direccion)}`],
+  ['Horario', c.horario, ''],
+];
+---
+<section class="bg-navy text-white">
+  <div class="container-x grid gap-14 py-20 lg:grid-cols-12 lg:py-28">
+    <div class="lg:col-span-6">
+      <p class="eyebrow !text-gold-light">Contacto</p>
+      <h2 class="display mt-6 text-4xl !text-white sm:text-5xl">¿Conversamos sobre su empresa?</h2>
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-white/70">Cuéntenos qué necesita y le propondremos un plan de trabajo a la medida.</p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/contacto" class="btn-light">Escríbanos</a>
+        <a href={`tel:${c.telefonoHref}`} class="btn-ghost-light">Llamar al {c.telefono}</a>
+      </div>
+    </div>
+    <dl class="border-t border-white/15 lg:col-span-5 lg:col-start-8">
+      {datos.map(([k, v, href]) => (
+        <div class="grid grid-cols-3 gap-4 border-b border-white/15 py-5">
+          <dt class="pt-0.5 text-xs font-semibold uppercase tracking-[.18em] text-white/50">{k}</dt>
+          <dd class="col-span-2 text-[15px] text-white">{href ? <a href={href} class="hover:text-gold-light" target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener' : undefined}>{v}</a> : v}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

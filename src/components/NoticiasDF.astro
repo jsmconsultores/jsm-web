@@ -1,0 +1,48 @@
+---
+// Titulares de Diario Financiero (se cargan desde /api/df)
+interface Props { max?: number }
+const { max = 5 } = Astro.props;
+---
+<div data-df data-max={max}>
+  <ul class="border-t border-ink" data-df-lista>
+    {Array.from({ length: max }).map(() => (
+      <li class="border-b border-line py-5">
+        <span class="block h-3 w-20 animate-pulse bg-line"></span>
+        <span class="mt-3 block h-4 w-full animate-pulse bg-line"></span>
+        <span class="mt-2 block h-4 w-2/3 animate-pulse bg-line"></span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const fmt = (d: string) => {
+    const f = new Date(d);
+    if (isNaN(+f)) return '';
+    const hoy = new Date();
+    return f.toDateString() === hoy.toDateString()
+      ? `Hoy, ${f.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' })}`
+      : f.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' });
+  };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  document.querySelectorAll<HTMLElement>('[data-df]').forEach(async (box) => {
+    const ul = box.querySelector('[data-df-lista]')!;
+    const max = Number(box.dataset.max || 5);
+    try {
+      const r = await fetch('/api/df');
+      const { items } = await r.json();
+      if (!items?.length) throw new Error('vacío');
+      ul.innerHTML = items.slice(0, max).map((n: any) => `
+        <li class="border-b border-line">
+          <a href="${esc(n.url)}" target="_blank" rel="noopener" class="group block py-5">
+            <span class="text-[11px] font-semibold uppercase tracking-[.14em] text-gold">${esc(n.seccion || 'DF')}</span>
+            <span class="ml-2 text-xs text-muted">${fmt(n.fecha)}</span>
+            <span class="mt-2 block text-[15px] font-medium leading-snug text-ink group-hover:text-navy">${esc(n.titulo)}</span>
+          </a>
+        </li>`).join('');
+    } catch {
+      ul.innerHTML = `<li class="border-b border-line py-6 text-sm text-muted">No pudimos cargar los titulares en este momento. <a class="font-semibold text-navy underline underline-offset-4" href="https://www.df.cl" target="_blank" rel="noopener">Ver en df.cl ↗</a></li>`;
+    }
+  });
+</script>

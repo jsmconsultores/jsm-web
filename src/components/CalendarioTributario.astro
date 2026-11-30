@@ -1,0 +1,82 @@
+---
+// Próximos vencimientos tributarios y previsionales.
+// Se calculan en el navegador a partir de las reglas generales:
+//  · F29: día 12 (regla general) o día 20 (declaración y pago por internet, facturadores electrónicos).
+//  · Cotizaciones previsionales: día 13 (pago electrónico) / día 10 (pago no electrónico).
+//  · Si el plazo cae en sábado, domingo o feriado, se corre al día hábil siguiente.
+// Fechas referenciales: el SII puede fijar prórrogas extraordinarias.
+---
+<div data-calendario>
+  <ul class="border-t border-ink" data-cal-lista>
+    {Array.from({ length: 4 }).map(() => (
+      <li class="flex gap-5 border-b border-line py-5">
+        <span class="h-12 w-12 shrink-0 animate-pulse bg-line"></span>
+        <span class="flex-1"><span class="block h-4 w-3/4 animate-pulse bg-line"></span><span class="mt-2 block h-3 w-1/2 animate-pulse bg-line"></span></span>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-5 text-xs leading-relaxed text-muted">
+    Fechas referenciales según reglas generales. Revise siempre el calendario oficial en{' '}
+    <a href="https://www.sii.cl" target="_blank" rel="noopener" class="font-semibold text-navy underline underline-offset-4">sii.cl</a>.
+  </p>
+</div>
+
+<script>
+  // Feriados de fecha fija en Chile (MM-DD). Los feriados móviles no se consideran.
+  const FERIADOS = ['01-01', '05-01', '05-21', '07-16', '08-15', '09-18', '09-19', '11-01', '12-08', '12-25'];
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const inhabil = (d: Date) => {
+    const md = `${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    return d.getDay() === 0 || d.getDay() === 6 || FERIADOS.includes(md) || md === '12-31';
+  };
+  const habil = (y: number, m: number, dia: number) => {
+    const d = new Date(y, m, dia);
+    while (inhabil(d)) d.setDate(d.getDate() + 1);
+    return d;
+  };
+
+  type Ev = { fecha: Date; titulo: string; detalle: string; rango?: string };
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const eventos: Ev[] = [];
+
+  for (let k = 0; k < 3; k++) {
+    const base = new Date(hoy.getFullYear(), hoy.getMonth() + k, 1);
+    const y = base.getFullYear(), m = base.getMonth();
+    const periodo = MESES[(m + 11) % 12];
+    eventos.push({ fecha: habil(y, m, 12), titulo: 'F29 · IVA y PPM', detalle: `Período ${periodo}. Regla general.` });
+    eventos.push({ fecha: habil(y, m, 13), titulo: 'Cotizaciones previsionales', detalle: `Remuneraciones de ${periodo}. Pago electrónico vía Previred.` });
+    eventos.push({ fecha: habil(y, m, 20), titulo: 'F29 por internet con pago', detalle: `Período ${periodo}. Facturadores electrónicos.` });
+  }
+  // Hitos anuales
+  const y = hoy.getMonth() > 3 ? hoy.getFullYear() + 1 : hoy.getFullYear();
+  eventos.push({ fecha: new Date(y, 2, 1), titulo: 'Declaraciones juradas anuales', detalle: 'Vencimientos durante marzo según cada DJ.', rango: 'Marzo' });
+  eventos.push({ fecha: new Date(y, 3, 1), titulo: 'Operación Renta (F22)', detalle: 'Declaración anual de impuestos a la renta.', rango: 'Abril' });
+
+  const proximos = eventos
+    .filter((e) => (e.rango ? new Date(e.fecha.getFullYear(), e.fecha.getMonth() + 1, 0) >= hoy : e.fecha >= hoy))
+    .sort((a, b) => +a.fecha - +b.fecha)
+    .slice(0, 4);
+
+  const ul = document.querySelector('[data-cal-lista]');
+  if (ul) {
+    ul.innerHTML = proximos.map((e) => {
+      const dias = Math.round((+e.fecha - +hoy) / 864e5);
+      const cuando = e.rango ? '' : dias === 0 ? 'Hoy' : dias === 1 ? 'Mañana' : `En ${dias} días`;
+      return `
+      <li class="flex gap-5 border-b border-line py-5">
+        <span class="flex h-14 w-14 shrink-0 flex-col items-center justify-center border border-line bg-white">
+          ${e.rango
+            ? `<span class="text-[11px] font-semibold uppercase tracking-wider text-navy">${e.rango.slice(0, 3)}</span>`
+            : `<span class="font-serif text-xl leading-none text-navy">${e.fecha.getDate()}</span>
+               <span class="mt-1 text-[10px] font-semibold uppercase tracking-wider text-muted">${MESES[e.fecha.getMonth()].slice(0, 3)}</span>`}
+        </span>
+        <span>
+          <span class="block text-[15px] font-semibold text-ink">${e.titulo}</span>
+          <span class="mt-1 block text-[13px] leading-snug text-muted">${e.detalle}</span>
+          ${cuando ? `<span class="mt-1.5 block text-xs font-semibold text-gold">${cuando}</span>` : ''}
+        </span>
+      </li>`;
+    }).join('');
+  }
+</script>

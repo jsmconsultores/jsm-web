@@ -1,0 +1,26 @@
+---
+interface Props { eyebrow?: string; title: string; intro?: string; crumbs?: { href: string; label: string }[] }
+const { eyebrow, title, intro, crumbs = [] } = Astro.props;
+---
+<section class="border-b border-line bg-paper">
+  <div class="container-x pb-16 pt-12 sm:pb-20 sm:pt-14">
+    {crumbs.length > 0 && (
+      <nav class="mb-12 flex flex-wrap items-center gap-2 text-[13px] text-muted" aria-label="Migas de pan">
+        <a href="/" class="hover:text-navy">Inicio</a>
+        {crumbs.map((c, i) => (
+          <>
+            <span class="text-ink/25">/</span>
+            {i === crumbs.length - 1 ? <span class="text-ink">{c.label}</span> : <a href={c.href} class="hover:text-navy">{c.label}</a>}
+          </>
+        ))}
+      </nav>
+    )}
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
+      </div>
+      {intro && <p class="text-lg leading-relaxed text-muted lg:col-span-4">{intro}</p>}
+    </div>
+  </div>
+</section>
