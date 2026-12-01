@@ -1,0 +1,34 @@
+---
+// Política de cookies. Si se agregan herramientas nuevas (por ejemplo, analítica), actualiza la tabla.
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { site } from '../data/site';
+const c = site.contacto;
+---
+<PaginaLegal title="Política de cookies" path="/cookies" actualizado="1 de diciembre de 2026"
+  intro="Qué cookies y tecnologías similares usa este sitio, para qué sirven y cómo puede aceptarlas, rechazarlas o cambiar su decisión.">
+
+  <h2>1. Qué son las cookies</h2>
+  <p>Las cookies y tecnologías similares (como el almacenamiento local del navegador) son pequeños archivos o datos que un sitio guarda en su dispositivo para funcionar, recordar preferencias o, en algunos casos, analizar el uso o mostrar contenido de terceros.</p>
+
+  <h2>2. Cómo las usamos</h2>
+  <p>Este sitio usa el mínimo posible. <strong>No usamos cookies publicitarias ni de seguimiento</strong>, y las tipografías se sirven desde nuestro propio sitio, sin terceros. Las cookies que no son estrictamente necesarias <strong>solo se activan si usted lo autoriza</strong>.</p>
+
+  <div class="tabla">
+    <table>
+      <thead><tr><th>Nombre / proveedor</th><th>Categoría</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
+      <tbody>
+        <tr><td><code>jsm-consentimiento-cookies</code><br />JSM Consultores (almacenamiento local)</td><td>Necesaria</td><td>Recordar su elección sobre cookies para no volver a preguntarle.</td><td>Hasta que la borre o cambie su elección</td></tr>
+        <tr><td>Cookies de Google Maps<br />Google</td><td>Funcional / terceros</td><td>Mostrar el mapa de nuestra oficina en la página de contacto. Solo se cargan si las autoriza.</td><td>Según la <a href="https://policies.google.com/technologies/cookies?hl=es" target="_blank" rel="noopener">política de Google</a></td></tr>
+        <tr><td>—</td><td>Analíticas</td><td>Hoy no usamos herramientas de analítica. Si las incorporamos, se activarán solo con su autorización y actualizaremos esta tabla.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Cómo aceptar, rechazar o cambiar su decisión</h2>
+  <p>La primera vez que visita el sitio le mostramos un aviso para <strong>aceptar todas</strong>, <strong>rechazar las no esenciales</strong> o <strong>configurar por categoría</strong>. Mientras no decida, no se activa ninguna cookie no esencial.</p>
+  <p>Puede cambiar o retirar su consentimiento en cualquier momento, tan fácilmente como lo dio, con el enlace <button type="button" data-ck="abrir" class="font-semibold text-navy underline underline-offset-4">Configurar cookies</button>, que también está al pie de todas las páginas.</p>
+  <p>También puede bloquear o eliminar las cookies desde la configuración de su navegador. Si bloquea todas, algunas funciones (como el mapa) podrían no estar disponibles.</p>
+
+  <h2>4. Más información</h2>
+  <p>Para saber cómo tratamos sus datos personales, revise nuestra <a href="/privacidad">Política de privacidad</a>. Si tiene dudas, escríbanos a <a href={`mailto:${c.email}`}>{c.email}</a>.</p>
+</PaginaLegal>

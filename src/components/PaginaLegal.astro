@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+interface Props { title: string; intro: string; actualizado: string; path: string }
+const { title, intro, actualizado, path } = Astro.props;
+---
+<Base title={title} description={intro}>
+  <PageHero eyebrow="Legal" title={title} intro={intro} crumbs={[{ href: path, label: title }]} />
+  <section class="section">
+    <div class="container-x grid gap-14 lg:grid-cols-12">
+      <aside class="lg:col-span-3">
+        <p class="text-xs font-semibold uppercase tracking-[.18em] text-muted">Última actualización</p>
+        <p class="mt-2 font-serif text-lg">{actualizado}</p>
+        <div class="mt-8 space-y-3 border-t border-line pt-6 text-sm">
+          <a href="/privacidad" class="block hover:text-navy">Política de privacidad</a>
+          <a href="/cookies" class="block hover:text-navy">Política de cookies</a>
+          <button type="button" data-ck="abrir" class="block font-semibold text-navy hover:text-brand">Configurar cookies</button>
+        </div>
+      </aside>
+      <article class="legal min-w-0 lg:col-span-8 lg:col-start-5"><slot /></article>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .legal { color: color-mix(in oklab, var(--color-ink) 85%, transparent); font-size: 1.0625rem; line-height: 1.75; }
+  .legal > * + * { margin-top: 1.1rem; }
+  .legal h2 { font-family: var(--font-serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; color: var(--color-ink); margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--color-line); }
+  .legal h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .legal ul { list-style: none; padding: 0; }
+  .legal li { position: relative; padding-left: 1.25rem; margin-top: .5rem; }
+  .legal li::before { content: ""; position: absolute; left: 0; top: .75em; width: .4rem; height: 1px; background: var(--color-gold); }
+  .legal a { color: var(--color-navy); text-decoration: underline; text-underline-offset: 3px; }
+  .legal strong { color: var(--color-ink); font-weight: 600; }
+  .legal table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.5; }
+  .legal th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .14em; color: var(--color-muted); font-weight: 600; padding: .75rem .75rem .75rem 0; border-bottom: 1px solid var(--color-ink); }
+  .legal td { padding: .9rem .75rem .9rem 0; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .legal .tabla { overflow-x: auto; }
+</style>

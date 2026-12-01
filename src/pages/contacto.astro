@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import MapaConsentido from '../components/MapaConsentido.astro';
 import { site, servicios } from '../data/site';
 const c = site.contacto;
 const action = site.formEndpoint || `mailto:${c.email}`;
@@ -25,8 +26,21 @@ const label = 'text-xs font-semibold uppercase tracking-[.14em] text-muted';
           </select>
         </label>
         <label class:list={[label, 'sm:col-span-2']}>Mensaje<textarea name="mensaje" rows="6" required class={input}></textarea></label>
-        <div class="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
-          <p class="text-sm text-muted">Sus datos se usan solo para responder su consulta.</p>
+        <div class="border-t border-line pt-6 sm:col-span-2">
+          <p class="text-[13px] leading-relaxed text-muted">
+            <strong class="font-semibold text-ink">Información sobre sus datos.</strong>
+            Responsable: JSM Consultores. Finalidad: responder su consulta y, si corresponde, enviarle una propuesta.
+            No cedemos sus datos a terceros salvo a los proveedores que nos prestan servicios tecnológicos.
+            Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo escribiendo a
+            <a href={`mailto:${c.email}`} class="text-navy underline underline-offset-2">{c.email}</a>.
+            Más detalles en la <a href="/privacidad" class="text-navy underline underline-offset-2">Política de privacidad</a>.
+          </p>
+          <label class="mt-5 flex cursor-pointer items-start gap-3 text-sm text-ink">
+            <input type="checkbox" name="acepta_privacidad" value="si" required class="mt-0.5 size-4 shrink-0 accent-navy" />
+            <span>He leído la <a href="/privacidad" class="font-semibold text-navy underline underline-offset-2">Política de privacidad</a> y autorizo el tratamiento de mis datos para responder mi consulta.</span>
+          </label>
+        </div>
+        <div class="flex justify-end sm:col-span-2">
           <button type="submit" class="btn-primary">Enviar mensaje</button>
         </div>
       </form>
@@ -37,7 +51,7 @@ const label = 'text-xs font-semibold uppercase tracking-[.14em] text-muted';
             <div class="border-b border-line py-5"><dt class={label}>{k}</dt><dd class="mt-1.5 text-[15px]">{h ? <a href={h} class="hover:text-navy">{v}</a> : v}</dd></div>
           ))}
         </dl>
-        <iframe src={c.mapa} title="Mapa de ubicación de la oficina" class="mt-8 h-72 w-full border border-line grayscale" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <MapaConsentido />
       </div>
     </div>
   </section>

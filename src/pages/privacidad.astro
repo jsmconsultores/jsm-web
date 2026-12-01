@@ -1,0 +1,61 @@
+---
+// Política de privacidad. Texto base redactado para el sitio actual:
+// revísalo con el abogado o encargado de datos de JSM antes de publicarlo.
+import PaginaLegal from '../components/PaginaLegal.astro';
+import { site } from '../data/site';
+const c = site.contacto;
+---
+<PaginaLegal title="Política de privacidad" path="/privacidad" actualizado="1 de diciembre de 2026"
+  intro="Cómo tratamos los datos personales que recibimos a través de este sitio web, conforme a la Ley N° 19.628 y sus modificaciones introducidas por la Ley N° 21.719.">
+
+  <h2>1. Responsable del tratamiento</h2>
+  <p>El responsable de los datos personales que se recogen en este sitio es <strong>JSM Consultores</strong>, con domicilio en {c.direccion}. Para cualquier consulta sobre privacidad puede escribir a <a href={`mailto:${c.email}`}>{c.email}</a> o llamar al {c.telefono}.</p>
+
+  <h2>2. Qué datos recogemos</h2>
+  <ul>
+    <li><strong>Formulario de contacto:</strong> nombre, empresa, correo electrónico, teléfono, servicio de interés y el mensaje que nos envíe.</li>
+    <li><strong>Comunicaciones directas:</strong> los datos que nos entregue al escribirnos por correo o llamarnos.</li>
+    <li><strong>Datos técnicos de navegación:</strong> el proveedor de alojamiento del sitio registra datos técnicos (como la dirección IP y el tipo de navegador) para entregar las páginas y proteger el sitio.</li>
+    <li><strong>Preferencias de cookies:</strong> su elección sobre cookies se guarda en su propio navegador. Vea la <a href="/cookies">Política de cookies</a>.</li>
+  </ul>
+  <p>No solicitamos datos sensibles a través de este sitio. Le pedimos no incluirlos en sus mensajes.</p>
+
+  <h2>3. Para qué los usamos y con qué fundamento</h2>
+  <ul>
+    <li><strong>Responder sus consultas y enviarle propuestas de servicios</strong> que nos solicite. Fundamento: su consentimiento, que entrega al enviar el formulario, y las gestiones previas a un contrato que usted pide.</li>
+    <li><strong>Prestar los servicios contratados</strong>, si llega a ser nuestro cliente. Fundamento: la ejecución del contrato y el cumplimiento de obligaciones legales.</li>
+    <li><strong>Mantener el sitio seguro y funcionando.</strong> Fundamento: nuestro interés legítimo en proteger el sitio.</li>
+  </ul>
+  <p>No usamos sus datos para decisiones automatizadas ni para elaborar perfiles, y no los vendemos ni los cedemos con fines comerciales.</p>
+
+  <h2>4. Con quién los compartimos</h2>
+  <p>Solo con proveedores que nos prestan servicios tecnológicos y que tratan los datos por encargo nuestro:</p>
+  <ul>
+    <li><strong>Alojamiento del sitio web:</strong> Vercel Inc. (Estados Unidos).</li>
+    <li><strong>Correo electrónico:</strong> Microsoft (Microsoft 365).</li>
+    <li><strong>Envío del formulario:</strong> el servicio de formularios que utilicemos para recibir los mensajes del sitio.</li>
+    <li><strong>Mapa de ubicación:</strong> Google, únicamente si usted autoriza las cookies funcionales y carga el mapa.</li>
+  </ul>
+  <p>Algunos de estos proveedores están fuera de Chile, por lo que puede haber transferencia internacional de datos. Trabajamos con proveedores que ofrecen garantías adecuadas de protección. También podremos entregar datos cuando una autoridad competente lo requiera conforme a la ley.</p>
+
+  <h2>5. Cuánto tiempo los conservamos</h2>
+  <p>Conservamos los datos de contacto durante el tiempo necesario para atender su consulta. Si se inicia una relación profesional, los conservamos mientras esta dure y durante los plazos que exijan las normas tributarias, contables o legales aplicables. Luego los eliminamos o anonimizamos.</p>
+
+  <h2>6. Sus derechos</h2>
+  <p>Como titular de los datos puede ejercer, de forma gratuita, sus derechos de:</p>
+  <ul>
+    <li><strong>Acceso:</strong> saber si tratamos sus datos y obtener una copia.</li>
+    <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos.</li>
+    <li><strong>Supresión:</strong> pedir que eliminemos sus datos cuando corresponda.</li>
+    <li><strong>Oposición:</strong> oponerse a un tratamiento determinado.</li>
+    <li><strong>Portabilidad:</strong> recibir sus datos en un formato estructurado y de uso común.</li>
+    <li><strong>Bloqueo:</strong> pedir la suspensión temporal del tratamiento mientras se resuelve una solicitud.</li>
+  </ul>
+  <p>También puede retirar su consentimiento en cualquier momento, sin expresar causa. Para ejercer estos derechos escriba a <a href={`mailto:${c.email}`}>{c.email}</a> indicando su nombre, el derecho que quiere ejercer y un medio de contacto. Le responderemos dentro de los plazos legales. Si considera que no hemos atendido su solicitud correctamente, puede reclamar ante la Agencia de Protección de Datos Personales.</p>
+
+  <h2>7. Seguridad</h2>
+  <p>Aplicamos medidas técnicas y organizativas razonables para proteger sus datos: el sitio funciona con conexión cifrada (HTTPS) y el acceso a la información está limitado a las personas que la necesitan para atenderle.</p>
+
+  <h2>8. Cambios a esta política</h2>
+  <p>Podemos actualizar esta política para reflejar cambios legales o en nuestros servicios. Publicaremos la versión vigente en esta página, con su fecha de actualización.</p>
+</PaginaLegal>

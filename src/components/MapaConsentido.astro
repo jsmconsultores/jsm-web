@@ -1,0 +1,44 @@
+---
+// Mapa de Google que solo se carga con consentimiento para cookies funcionales.
+import { site } from '../data/site';
+const c = site.contacto;
+---
+<div data-mapa data-src={c.mapa} class="relative mt-8 h-72 w-full border border-line bg-paper">
+  <div data-mapa-aviso class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center">
+    <p class="max-w-xs text-sm leading-relaxed text-muted">El mapa lo provee Google Maps, que puede instalar cookies. Para verlo, autorice las cookies funcionales.</p>
+    <div class="flex flex-wrap justify-center gap-2.5">
+      <button type="button" data-mapa-cargar class="btn-primary">Cargar mapa</button>
+      <a href={`https://maps.google.com/?q=${encodeURIComponent(c.direccion)}`} target="_blank" rel="noopener" class="btn-outline">Abrir en Google Maps ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const cargar = () => {
+    document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((box) => {
+      if (box.querySelector('iframe')) return;
+      const f = document.createElement('iframe');
+      f.src = box.dataset.src!;
+      f.title = 'Mapa de ubicación de la oficina';
+      f.loading = 'lazy';
+      f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.className = 'absolute inset-0 h-full w-full border-0 grayscale';
+      box.querySelector('[data-mapa-aviso]')?.remove();
+      box.appendChild(f);
+    });
+  };
+  const estado = () => {
+    try { const c = JSON.parse(localStorage.getItem('jsm-consentimiento-cookies') || 'null'); return c?.version === 1 ? c : null; } catch { return null; }
+  };
+  if (estado()?.funcionales) cargar();
+  document.addEventListener('jsm:consentimiento', (e: any) => { if (e.detail?.funcionales) cargar(); });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('[data-mapa-cargar]')) return;
+    // Cargar el mapa equivale a autorizar las cookies funcionales (se mantiene la elección sobre analíticas)
+    const prev = estado();
+    const c = { version: 1, fecha: new Date().toISOString(), funcionales: true, analiticas: !!prev?.analiticas };
+    try { localStorage.setItem('jsm-consentimiento-cookies', JSON.stringify(c)); } catch {}
+    document.getElementById('aviso-cookies')?.classList.add('hidden');
+    document.dispatchEvent(new CustomEvent('jsm:consentimiento', { detail: c }));
+  });
+</script>

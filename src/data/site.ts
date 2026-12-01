@@ -127,11 +127,11 @@ export const noticias = [
 ];
 
 // logo: ruta en /public (p. ej. '/img/clientes/intek.png'). Sin logo se muestra el nombre.
-export const clientes: { nombre: string; logo?: string; invertir?: boolean }[] = [
+export const clientes: { nombre: string; logo?: string; invertir?: boolean; silueta?: boolean }[] = [
   { nombre: 'Gilbert Sport', logo: '/img/clientes/gilbert-sport.png' },
   { nombre: 'Diteq', logo: '/img/clientes/diteq.png' },
   { nombre: 'Intek', logo: '/img/clientes/intek.png' },
   { nombre: 'Le Due Torri', logo: '/img/clientes/le-due-torri.png', invertir: true },
   { nombre: 'SCapital Finance', logo: '/img/clientes/scapital-finance.png' },
-  { nombre: 'Dumas', logo: '/img/clientes/dumas.png' },
+  { nombre: 'Dumas', logo: '/img/clientes/dumas.png', silueta: true },
 ];

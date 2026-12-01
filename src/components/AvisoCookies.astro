@@ -1,0 +1,125 @@
+---
+// Aviso y preferencias de cookies (Ley 21.719).
+// · Nada no esencial se activa antes del consentimiento.
+// · Aceptar y rechazar tienen la misma facilidad (un clic cada uno).
+// · Se puede cambiar o retirar el consentimiento en cualquier momento ("Configurar cookies" en el footer).
+// · La elección se guarda en el navegador (localStorage) junto con la fecha.
+// Otros scripts escuchan el evento "jsm:consentimiento" o leen window.jsmConsentimiento().
+---
+<div id="aviso-cookies" class="fixed inset-x-0 bottom-0 z-50 hidden p-3 sm:p-5" role="region" aria-label="Aviso de cookies">
+  <div class="mx-auto max-w-5xl border border-white/10 bg-ink text-white shadow-[0_20px_60px_-15px_rgba(0,0,0,.6)]">
+    <div class="flex flex-col gap-6 p-6 sm:p-8 lg:flex-row lg:items-center lg:gap-10">
+      <div class="lg:flex-1">
+        <p class="text-[11px] font-semibold uppercase tracking-[.18em] text-gold-light">Su privacidad</p>
+        <p class="mt-3 text-sm leading-relaxed text-white/80">
+          Usamos cookies necesarias para que el sitio funcione y, solo si usted lo autoriza, cookies funcionales de terceros (como el mapa de Google).
+          Puede aceptarlas, rechazarlas o elegir por categoría, y cambiar su decisión cuando quiera.
+          Más información en nuestra <a href="/cookies" class="font-semibold text-white underline underline-offset-4 hover:text-gold-light">Política de cookies</a>{" "}
+          y{" "}<a href="/privacidad" class="font-semibold text-white underline underline-offset-4 hover:text-gold-light">Política de privacidad</a>.
+        </p>
+      </div>
+      <div class="flex flex-col gap-2.5 sm:flex-row lg:shrink-0 [&>button]:whitespace-nowrap">
+        <button type="button" data-ck="configurar" class="btn-ghost-light justify-center">Configurar</button>
+        <button type="button" data-ck="rechazar" class="btn-ghost-light justify-center">Rechazar no esenciales</button>
+        <button type="button" data-ck="aceptar" class="btn-light justify-center">Aceptar todas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Panel de preferencias -->
+<dialog id="preferencias-cookies" class="m-auto w-[min(40rem,calc(100%-1.5rem))] border border-line bg-white p-0 text-ink shadow-2xl backdrop:bg-ink/60" aria-labelledby="pc-titulo">
+  <form method="dialog">
+    <div class="flex items-start justify-between gap-6 border-b border-line px-7 py-6">
+      <div>
+        <p class="eyebrow">Preferencias</p>
+        <h2 id="pc-titulo" class="display mt-3 text-2xl">Configuración de cookies</h2>
+      </div>
+      <button type="button" data-ck="cerrar" class="grid size-9 place-items-center border border-line text-muted hover:text-ink" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="max-h-[60vh] divide-y divide-line overflow-y-auto px-7">
+      <div class="py-5">
+        <div class="flex items-center justify-between gap-6">
+          <h3 class="text-[15px] font-semibold">Estrictamente necesarias</h3>
+          <span class="text-xs font-semibold uppercase tracking-wider text-muted">Siempre activas</span>
+        </div>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Permiten el funcionamiento básico y seguro del sitio, y recordar su elección sobre cookies. No requieren consentimiento y no se usan para identificarle.</p>
+      </div>
+
+      <label class="block cursor-pointer py-5">
+        <span class="flex items-center justify-between gap-6">
+          <span class="text-[15px] font-semibold">Funcionales y de terceros</span>
+          <input type="checkbox" name="funcionales" class="peer sr-only" />
+          <span class="relative h-6 w-11 shrink-0 rounded-full bg-ink/20 transition after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:bg-navy peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-brand"></span>
+        </span>
+        <span class="mt-2 block text-sm leading-relaxed text-muted">Contenido de terceros integrado en el sitio, como el mapa de Google Maps en la página de contacto. Google puede instalar sus propias cookies al cargarlo.</span>
+      </label>
+
+      <label class="block cursor-pointer py-5">
+        <span class="flex items-center justify-between gap-6">
+          <span class="text-[15px] font-semibold">Analíticas</span>
+          <input type="checkbox" name="analiticas" class="peer sr-only" />
+          <span class="relative h-6 w-11 shrink-0 rounded-full bg-ink/20 transition after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-white after:transition peer-checked:bg-navy peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-brand"></span>
+        </span>
+        <span class="mt-2 block text-sm leading-relaxed text-muted">Nos ayudarían a entender cómo se usa el sitio para mejorarlo. Hoy no usamos herramientas de analítica; si las incorporamos, solo se activarán con su autorización.</span>
+      </label>
+    </div>
+
+    <div class="flex flex-col-reverse gap-2.5 border-t border-line px-7 py-5 sm:flex-row sm:justify-between">
+      <button type="button" data-ck="rechazar" class="btn-outline justify-center">Rechazar no esenciales</button>
+      <div class="flex flex-col gap-2.5 sm:flex-row">
+        <button type="button" data-ck="guardar" class="btn-outline justify-center">Guardar selección</button>
+        <button type="button" data-ck="aceptar" class="btn-primary justify-center">Aceptar todas</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  type Consentimiento = { version: number; fecha: string; funcionales: boolean; analiticas: boolean };
+  const CLAVE = 'jsm-consentimiento-cookies';
+  const VERSION = 1; // súbela si cambian las categorías, para volver a preguntar
+
+  const leer = (): Consentimiento | null => {
+    try {
+      const c = JSON.parse(localStorage.getItem(CLAVE) || 'null');
+      return c && c.version === VERSION ? c : null;
+    } catch { return null; }
+  };
+  const guardar = (funcionales: boolean, analiticas: boolean) => {
+    const c: Consentimiento = { version: VERSION, fecha: new Date().toISOString(), funcionales, analiticas };
+    try { localStorage.setItem(CLAVE, JSON.stringify(c)); } catch {}
+    document.dispatchEvent(new CustomEvent('jsm:consentimiento', { detail: c }));
+    ocultar();
+  };
+
+  const aviso = document.getElementById('aviso-cookies')!;
+  const panel = document.getElementById('preferencias-cookies') as HTMLDialogElement;
+  const chk = (n: string) => panel.querySelector<HTMLInputElement>(`input[name="${n}"]`)!;
+
+  const mostrar = () => aviso.classList.remove('hidden');
+  const ocultar = () => { aviso.classList.add('hidden'); if (panel.open) panel.close(); };
+  const abrirPanel = () => {
+    const c = leer();
+    chk('funcionales').checked = !!c?.funcionales;
+    chk('analiticas').checked = !!c?.analiticas;
+    panel.showModal();
+  };
+
+  (window as any).jsmConsentimiento = leer;
+  (window as any).jsmAbrirCookies = abrirPanel;
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-ck]');
+    if (!t) return;
+    const accion = t.dataset.ck;
+    if (accion === 'aceptar') guardar(true, true);
+    else if (accion === 'rechazar') guardar(false, false);
+    else if (accion === 'guardar') guardar(chk('funcionales').checked, chk('analiticas').checked);
+    else if (accion === 'configurar' || accion === 'abrir') { e.preventDefault(); abrirPanel(); }
+    else if (accion === 'cerrar') panel.close();
+  });
+
+  if (!leer()) mostrar();
+</script>

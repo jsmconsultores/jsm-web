@@ -1,8 +1,16 @@
 ---
+// Tipografías servidas desde el propio sitio (sin enviar datos de visitantes a Google Fonts)
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-500.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-500-italic.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import Redes from '../components/Redes.astro';
 import IndicadoresBarra from '../components/IndicadoresBarra.astro';
+import AvisoCookies from '../components/AvisoCookies.astro';
 import { site, servicios } from '../data/site';
 
 interface Props { title?: string; description?: string }
@@ -29,9 +37,6 @@ const activo = 'text-white after:scale-x-100';
   <meta name="theme-color" content="#12121C" />
   <link rel="icon" href={site.logo || '/favicon.svg'} />
   <link rel="apple-touch-icon" href={site.logo || '/favicon.svg'} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet" />
 </head>
 <body class="flex min-h-screen flex-col">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">Saltar al contenido</a>
@@ -154,9 +159,14 @@ const activo = 'text-white after:scale-x-100';
     <div class="border-t border-white/10">
       <div class="container-x flex flex-col justify-between gap-2 py-6 text-xs text-white/45 sm:flex-row">
         <span>© {year} JSM Consultores. Todos los derechos reservados.</span>
-        <span>{site.contacto.horario}</span>
+        <span class="flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/privacidad" class="hover:text-white">Política de privacidad</a>
+          <a href="/cookies" class="hover:text-white">Política de cookies</a>
+          <button type="button" data-ck="abrir" class="hover:text-white">Configurar cookies</button>
+        </span>
       </div>
     </div>
   </footer>
+  <AvisoCookies />
 </body>
 </html>
